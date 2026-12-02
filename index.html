@@ -40,7 +40,7 @@
     <section class="search-section" id="recipes">
       <div class="section-heading">
         <div><span class="section-kicker">THE COLLECTION</span><h2>今天想吃什么？</h2></div>
-        <span class="recipe-count"><b id="recipeCount">0</b> 道私房菜</span>
+        <div class="heading-meta"><span class="sync-status" id="syncStatus">正在连接云端…</span><span class="recipe-count"><b id="recipeCount">0</b> 道私房菜</span></div>
       </div>
       <div class="search-row">
         <label class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索菜名、食材或调料…" autocomplete="off"><kbd>⌘ K</kbd></label>
@@ -65,13 +65,13 @@
     </section>
     <section class="about-section" id="about"><span class="section-kicker">A NOTE FROM THE KITCHEN</span><p>这是一个属于自己的小小菜谱本。<br>没有标准答案，只记录自己喜欢的做法。</p></section>
   </main>
-  <footer><span>楠神的厨房 <b>·</b> 做喜欢的菜，过喜欢的生活。</span><span>PERSONAL RECIPE BOOK <b>2026</b></span></footer>
+  <footer><span>楠神的厨房 <b>·</b> 做喜欢的菜，过喜欢的生活。</span><a class="footer-home" href="https://83955506.xyz" target="_blank" rel="noopener noreferrer">楠神的个人主页 <b>83955506.xyz</b> ↗</a><span>PERSONAL RECIPE BOOK <b>2026</b></span></footer>
 </div>
 
 <div class="modal-backdrop hidden" id="recipeModal">
   <article class="recipe-modal">
     <button class="icon-close" id="closeRecipe" aria-label="关闭">×</button>
-    <div class="modal-topline"><span class="modal-category" id="detailCategory">家常菜</span><button class="text-action" id="editRecipeBtn">编辑菜谱 ↗</button></div>
+    <div class="modal-topline"><span class="modal-category" id="detailCategory">家常菜</span><div class="modal-actions"><button class="text-action auth-only" id="editRecipeBtn">编辑菜谱 ↗</button><button class="text-action danger auth-only" id="deleteRecipeBtn">删除菜谱</button></div></div>
     <h1 id="detailName">菜名</h1><p class="detail-desc" id="detailDescription"></p>
     <div class="detail-meta"><span>◷ <b id="detailTime">30</b> 分钟</span><span>✦ <b id="detailDifficulty">简单</b></span><span>♧ <b id="detailServings">2</b> 人份</span></div>
     <div class="detail-tools"><div class="serving-control"><button id="servingMinus">−</button><span><b id="servingNumber">2</b> 人份</span><button id="servingPlus">＋</button></div><button class="btn btn-outline" id="favoriteDetail">♡ 收藏</button><button class="btn btn-dark" id="startCooking">开始烹饪 <span>→</span></button></div>
@@ -115,6 +115,22 @@
         <label class="full">个人心得 / 备注 <textarea id="formNote" rows="2" placeholder="下次可以调整的地方…"></textarea></label>
       </div>
       <div class="form-actions"><button type="button" class="btn btn-outline" id="cancelEdit">取消</button><button type="submit" class="btn btn-dark">保存菜谱 <span>→</span></button></div>
+    </form>
+  </article>
+</div>
+
+<div class="modal-backdrop hidden" id="authModal">
+  <article class="edit-modal auth-modal">
+    <button class="icon-close" id="closeAuth" aria-label="关闭">×</button>
+    <span class="section-kicker">PROTECTED ACTION</span>
+    <h2>输入管理密码</h2>
+    <p class="form-intro">浏览菜谱不需要密码。添加、编辑、删除菜谱需要输入管理密码；本站没有账号和登录。</p>
+    <form id="authForm">
+      <div class="form-grid">
+        <label class="full">管理密码 <input type="password" id="authPassword" autocomplete="current-password" required placeholder="请输入管理密码"></label>
+      </div>
+      <p class="auth-error hidden" id="authError">密码不正确，请重试。</p>
+      <div class="form-actions"><button type="button" class="btn btn-outline" id="cancelAuth">取消</button><button type="submit" class="btn btn-dark" id="authSubmit">确认 <span>→</span></button></div>
     </form>
   </article>
 </div>

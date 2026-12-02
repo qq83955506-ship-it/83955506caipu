@@ -1,0 +1,9 @@
+# 复制为 wrangler.toml 后填入你自己的 KV 命名空间 ID
+name = "nans-kitchen"
+compatibility_date = "2026-12-02"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "RECIPES_KV"
+id = "替换为你的_KV_NAMESPACE_ID"
+preview_id = "替换为你的_KV_PREVIEW_NAMESPACE_ID"
