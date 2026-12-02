@@ -16,9 +16,12 @@
 ## 文件结构
 
 ```
-index.html              页面结构
+index.html              页面结构（已插入网站图标引用）
 style.css               页面样式
 app.js                  前端交互、云端读写、密码弹窗
+favicon.png              网站图标（用户提供的图片，浏览器标签页）
+favicon.ico              图标备用格式（兼容性）
+apple-touch-icon.png    iOS 添加到主屏幕时的图标
 functions/api/recipes.js  菜谱读写接口（GET 公开 / POST 需密码）
 functions/api/auth.js     密码校验接口（无登录态）
 wrangler.toml.example    wrangler 配置模板（需复制并填 KV ID）
