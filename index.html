@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<title>楠神的厨房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="楠神的厨房首页">
+      <span class="brand-mark">K</span>
+      <span><strong>楠神的厨房</strong><small>MY LITTLE RECIPE BOOK</small></span>
+    </a>
+    <nav class="top-nav"><a class="active" href="#recipes">我的菜谱</a><a href="#favorites">收藏</a><a href="#about">关于</a></nav>
+    <button class="btn btn-dark add-top" id="addRecipeBtn"><span>＋</span> 添加菜谱</button>
+    <button class="mobile-add" id="mobileAdd" aria-label="添加菜谱">＋</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL RECIPE COLLECTION</div>
+        <h1>好好吃饭，<br><em>认真生活。</em></h1>
+        <p>把喜欢的味道记下来。<br>每一道家常菜，都有自己的小故事。</p>
+        <div class="hero-bottom"><span class="hero-note">收集 · 整理 · 慢慢变好</span><span class="hero-stamp">EST. 2026</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="plate"><div class="plate-inner"><div class="food-leaf leaf-a"></div><div class="food-leaf leaf-b"></div><div class="food-dot dot-a"></div><div class="food-dot dot-b"></div><div class="food-dot dot-c"></div><div class="food-swoosh"></div></div></div>
+        <div class="art-label label-top">MADE WITH CARE</div><div class="art-label label-bottom">HOME · FOOD · LOVE</div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="search-section" id="recipes">
+      <div class="section-heading">
+        <div><span class="section-kicker">THE COLLECTION</span><h2>今天想吃什么？</h2></div>
+        <span class="recipe-count"><b id="recipeCount">0</b> 道私房菜</span>
+      </div>
+      <div class="search-row">
+        <label class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜索菜名、食材或调料…" autocomplete="off"><kbd>⌘ K</kbd></label>
+        <button class="filter-button" id="filterButton"><span>☷</span> 分类筛选 <span class="chevron">⌄</span></button>
+      </div>
+      <div class="category-row" id="categoryRow">
+        <button class="category-chip selected" data-category="全部">全部菜谱 <span id="allCount">0</span></button>
+        <button class="category-chip" data-category="家常菜">家常菜</button>
+        <button class="category-chip" data-category="肉类">肉类</button>
+        <button class="category-chip" data-category="水产">水产</button>
+        <button class="category-chip" data-category="素菜">素菜</button>
+        <button class="category-chip" data-category="汤羹">汤羹</button>
+        <button class="category-chip" data-category="其他">其他</button>
+      </div>
+      <div class="list-heading"><h3 id="listTitle">全部菜谱 <span>RECIPES</span></h3><select id="sortSelect" aria-label="排序"><option value="new">最近添加</option><option value="name">按菜名</option><option value="time">烹饪时间</option></select></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✳</div><h3>还没有找到这道味道</h3><p>换个关键词试试，或者添加你的第一道菜。</p><button class="btn btn-dark" id="emptyAdd">＋ 添加菜谱</button></div>
+    </section>
+
+    <section class="favorites-section" id="favorites">
+      <div class="favorites-banner"><div><span class="section-kicker">YOUR SAVED PICKS</span><h2>常做，也常想念。</h2><p>收藏你最喜欢的味道，下次做菜更方便。</p></div><div class="favorite-symbol">♡</div></div>
+    </section>
+    <section class="about-section" id="about"><span class="section-kicker">A NOTE FROM THE KITCHEN</span><p>这是一个属于自己的小小菜谱本。<br>没有标准答案，只记录自己喜欢的做法。</p></section>
+  </main>
+  <footer><span>楠神的厨房 <b>·</b> 做喜欢的菜，过喜欢的生活。</span><span>PERSONAL RECIPE BOOK <b>2026</b></span></footer>
+</div>
+
+<div class="modal-backdrop hidden" id="recipeModal">
+  <article class="recipe-modal">
+    <button class="icon-close" id="closeRecipe" aria-label="关闭">×</button>
+    <div class="modal-topline"><span class="modal-category" id="detailCategory">家常菜</span><button class="text-action" id="editRecipeBtn">编辑菜谱 ↗</button></div>
+    <h1 id="detailName">菜名</h1><p class="detail-desc" id="detailDescription"></p>
+    <div class="detail-meta"><span>◷ <b id="detailTime">30</b> 分钟</span><span>✦ <b id="detailDifficulty">简单</b></span><span>♧ <b id="detailServings">2</b> 人份</span></div>
+    <div class="detail-tools"><div class="serving-control"><button id="servingMinus">−</button><span><b id="servingNumber">2</b> 人份</span><button id="servingPlus">＋</button></div><button class="btn btn-outline" id="favoriteDetail">♡ 收藏</button><button class="btn btn-dark" id="startCooking">开始烹饪 <span>→</span></button></div>
+    <div class="detail-columns">
+      <section class="detail-ingredients"><div class="detail-section-title"><h3>备料 & 调料</h3><span>INGREDIENTS</span></div><div id="ingredientList"></div><p class="checked-hint">准备好后，轻点食材即可勾选</p></section>
+      <section class="detail-steps"><div class="detail-section-title"><h3>制作步骤</h3><span>HOW TO MAKE</span></div><div id="stepList"></div></section>
+    </div>
+    <div class="recipe-note hidden" id="detailNote"><span>✎ 我的心得</span><p></p></div>
+  </article>
+</div>
+
+<div class="modal-backdrop hidden" id="editModal">
+  <article class="edit-modal">
+    <button class="icon-close" id="closeEdit" aria-label="关闭">×</button>
+    <span class="section-kicker">ADD TO YOUR COLLECTION</span><h2 id="editTitle">添加一道菜</h2><p class="form-intro">把做法记录下来，下次就能轻松复刻。</p>
+    <form id="recipeForm">
+      <input type="hidden" id="recipeId">
+      <div class="quick-paste-box">
+        <div class="quick-paste-head"><div><span class="section-kicker">QUICK IMPORT</span><h3>菜谱快速填写</h3><p>直接粘贴整段菜谱，自动识别备料、调料、做法和小贴士。</p></div><span class="quick-paste-icon">↳</span></div>
+        <textarea id="quickPaste" rows="7" placeholder="粘贴你复制的菜谱内容……
+例如：
+菜名：鱼香肉丝
+一、备料
+• 猪肉 | 300g
+二、调料
+• 生抽 | 1勺
+三、做法
+1. 肉丝切好备用。"></textarea>
+        <div class="quick-paste-actions"><span>支持「一、备料 / 二、调料 / 三、做法 / 小贴士」格式</span><button type="button" class="btn btn-dark" id="parseRecipeBtn">一键解析填入 ↗</button></div>
+      </div>
+      <div class="form-grid">
+        <label class="full">菜名 <input id="formName" required placeholder="例如：红烧肉"></label>
+        <label>分类 <select id="formCategory"><option>家常菜</option><option>肉类</option><option>水产</option><option>素菜</option><option>汤羹</option><option>其他</option></select></label>
+        <label>烹饪时间（分钟）<input id="formTime" type="number" min="1" value="30"></label>
+        <label>难度 <select id="formDifficulty"><option>简单</option><option>中等</option><option>挑战</option></select></label>
+        <label>份量（人份）<input id="formServings" type="number" min="1" value="2"></label>
+        <label class="full">一句描述 <input id="formDescription" placeholder="例如：咸香入味，特别下饭"></label>
+        <label class="full">备料（每行一项，格式：名称 | 用量）<textarea id="formIngredients" rows="4" placeholder="五花肉 | 500g&#10;生姜 | 适量&#10;葱 | 2根"></textarea></label>
+        <label class="full">调料（每行一项，格式：名称 | 用量）<textarea id="formSeasonings" rows="3" placeholder="生抽 | 2勺&#10;老抽 | 1勺&#10;冰糖 | 适量"></textarea></label>
+        <label class="full">做法（每一步单独一行）<textarea id="formSteps" rows="5" placeholder="五花肉切块，冷水下锅焯水。&#10;锅中炒糖色，放入五花肉翻炒。&#10;加入调料和热水，小火炖煮。"></textarea></label>
+        <label class="full">个人心得 / 备注 <textarea id="formNote" rows="2" placeholder="下次可以调整的地方…"></textarea></label>
+      </div>
+      <div class="form-actions"><button type="button" class="btn btn-outline" id="cancelEdit">取消</button><button type="submit" class="btn btn-dark">保存菜谱 <span>→</span></button></div>
+    </form>
+  </article>
+</div>
+
+<div class="cook-overlay hidden" id="cookOverlay">
+  <div class="cook-header"><span class="brand-mark">K</span><span>烹饪模式</span><button id="closeCook">退出 ×</button></div>
+  <div class="cook-content"><span class="section-kicker" id="cookRecipeName">红烧肉</span><div class="cook-progress"><span id="cookProgress"></span></div><div class="cook-step-count" id="cookStepCount">STEP 01 / 04</div><h1 id="cookStepText"></h1><p>完成这一步后，点击下一步继续。</p></div>
+  <div class="cook-controls"><button class="btn btn-outline" id="cookPrev">← 上一步</button><button class="btn btn-dark" id="cookNext">下一步 →</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
